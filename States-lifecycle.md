@@ -1,7 +1,9 @@
 ## Event selection
 Before entering `G.STATES.SHOP` (after Cash Out) or `G.STATES.BLIND_SELECT` (after leaving shop)<br/>
 ↓<br/>
-`TheEncounter.should_encounter(): boolean` - check should start Event selection phase instead<br/>
+```lua
+TheEncounter.should_encounter(): boolean
+``` - <br/>
 ↓<br/>
 `G.STATE = G.STATES.ENC_EVENT_SELECT`<br/>
 ↓<br/>
