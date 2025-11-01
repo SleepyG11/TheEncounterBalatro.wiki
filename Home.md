@@ -1,5 +1,5 @@
 # Welcome to the TheEncounter wiki!
-**TheEncounter** - a mod which provides API for making Events, a random encounters which you can find as (?) node in a lot of games with roguelike mechanics like "Slay the Spire", "Monster Train", "Peglin", "Honkai: Star Rail, etc.
+**TheEncounter** - a mod which provides API for making Events, a random encounters which you can find as (?) node in a lot of games with roguelike mechanics like "Slay the Spire", "Monster Train", "Peglin", "Honkai: Star Rail", etc.
 
 Original events system was present as one of mechanics in [HotPotato](https://github.com/the-Astra/Hot-Potato) mod, originally implemented by me, [SleepyG11](https://github.com/SleepyG11), and extended by [N'](https://github.com/nh6574).<br/>This mod is refined, polished and documented version of original system as separate mod.
 
