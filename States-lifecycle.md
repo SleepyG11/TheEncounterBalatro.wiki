@@ -1,23 +1,44 @@
 ## Event selection
 Before entering `G.STATES.SHOP` (after Cash Out) or `G.STATES.BLIND_SELECT` (after leaving shop)<br/>
 ↓<br/>
+Check should start Event selection phase instead. If so, store replaces state:
 ```lua
-TheEncounter.should_encounter(): boolean
-``` - <br/>
+if TheEncounter.should_encounter() then
+    G.GAME.TheEncounter_replaced_state = G.STATE
+    G.STATE = G.STATES.ENC_EVENT_SELECT
+end
+```
 ↓<br/>
-`G.STATE = G.STATES.ENC_EVENT_SELECT`<br/>
+Check current choices. If not present, generating new ones by using specified amount and arguments.
+```lua
+--- @type number
+G.GAME.TheEncounter_choices_amount: number = G.GAME.TheEncounter_choices_amount or 2
+--- @type table
+G.GAME.TheEncounter_choices_args: table = G.GAME.TheEncounter_choices_args or {
+    increment_usage = true,
+}
+--- @type { domain_key: string, scenario_key?: string }[]
+G.GAME.TheEncounter_choices = G.GAME.TheEncounter_choices or TheEncounter.poll_choices()
+```
 ↓<br/>
-Check `G.GAME.TheEncounter_choices: { domain_key: string, scenario_key?: string }[]`<br/>If not present, generating new ones: `G.GAME.TheEncounter_choices = TheEncounter.poll_choices()`<br/>
-↓<br/>
-Creating and displaying choices: `G.TheEncounter_blind_choices = UIBox(TheEncounter.UI.event_choices_render(G.GAME.TheEncounter_choices))`<br/>
-Setting up prompt box ("Select your next blind" text in vanilla): `G.TheEncounter_prompt_box = UIBox(TheEncounter.UI.prompt_box_render())`<br/>
-↓<br/>
-Displaying them: `TheEncounter.UI.set_event_choices()` and `TheEncounter.UI.set_prompt_box()`<br/>
+Creating and displaying choices UI and prompt box ("Select your next blind" text in vanilla):
+```lua
+G.TheEncounter_blind_choices = UIBox(TheEncounter.UI.event_choices_render(G.GAME.TheEncounter_choices))
+G.TheEncounter_prompt_box = UIBox(TheEncounter.UI.prompt_box_render())
+TheEncounter.UI.set_event_choices()
+TheEncounter.UI.set_prompt_box()
+```
 ↓<br/>
 State is done, waiting for player to select choice.<br/>
 ↓<br/>
-Set selected choice: `G.GAME.TheEncounter_choice: { domain_key: string, scenario_key: string } = TheEncounter.select_choice(scenario, domain)`<br/>
+Set selected choice and hide choices UI and prompt box:
+```lua
+G.GAME.TheEncounter_choice = TheEncounter.select_choice(scenario or nil, domain)
+TheEncounter.UI.remove_event_choices()
+TheEncounter.UI.remove_prompt_box()
+```
 ↓<br/>
-Hiding event select UI and prompt box: `TheEncounter.UI.remove_event_choices()` and `TheEncounter.UI.remove_prompt_box()`<br/>
-↓<br/>
-`G.STATE = G.STATES.ENC_EVENT`
+Start event:
+```lua
+G.STATE = G.STATES.ENC_EVENT
+```
