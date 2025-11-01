@@ -1,5 +1,5 @@
-Here's described order in which various functions is called so you can find which one you need to hook to apply custon functionality properly.<br/>
-Node that this list meant only to represent functions order, not exact arguments or conditions. For that, rely on mod source code.
+Here's described order in which various mod and object functions is called so you can find which one you need to hook to apply custom functionality properly.<br/>
+Note that this list meant only to represent functions order, not exact arguments or conditions. Not all functions listed here too. For that, rely on mod source code.
 
 
 ## Event selection
