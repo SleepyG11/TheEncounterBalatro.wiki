@@ -1,3 +1,7 @@
+Here's described order in which various functions is called so you can find which one you need to hook to apply custon functionality properly.<br/>
+Node that this list meant only to represent functions order, not exact arguments or conditions. For that, rely on mod source code.
+
+
 ## Event selection
 Before entering `G.STATES.SHOP` (after Cash Out) or `G.STATES.BLIND_SELECT` (after leaving shop)<br/>
 ↓<br/>
