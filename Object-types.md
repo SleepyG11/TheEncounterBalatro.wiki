@@ -45,7 +45,7 @@ For example, when `colour` value for button is selected, it checks is colour spe
             <td>❌</td>
             <td>✅</td>
             <td>✅</td>
-            <td>Weight, repeating, once per run, soul rate, etc. is separate</td>
+            <td>Weight, repeating, soul rate, etc. is separate</td>
         </tr>
         <tr>
             <th>Colors</th>
