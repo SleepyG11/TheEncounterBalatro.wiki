@@ -17,10 +17,60 @@ Relation between them:
 Main rule: global types has less priority than more specific ones, and acts as fallbacks for each other:
 `Choice` > `Step` > `Scenario` > `Domain`
 
-For example, when `colour` value for button is selected, it checks is colour specified in `Choice` and use it. If not, checks `Step`, and then same for `Scenario` and `Domain`. 
+For example, when `colour` value for button is selected, it checks is colour specified in `Choice` and use it. If not, checks `Step`, and then same for `Scenario` and `Domain`.
 
 <table>
-  <tr>
-    <td>1</td>
-  </tr>
-<table>
+    <thead>
+        <tr>
+            <th>Property</th>
+            <th>Choice</th>
+            <th>Step</th>
+            <th>Scenario</th>
+            <th>Domain</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Config/Ability</th>
+            <td>✅</td>
+            <td>➡️</td>
+            <td>➡️</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <th>Colors</th>
+            <td>➡️</td>
+            <td>➡️</td>
+            <td>➡️</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <th>Atlas</th>
+            <td>❌</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <th>Reward</th>
+            <td>❌</td>
+            <td>❌</td>
+            <td>➡️</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <th>Rarity</th>
+            <td>❌</td>
+            <td>❌</td>
+            <td>➡️</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <th>Pool options</th>
+            <td>❌</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅</td>
+        </tr>
+    </tbody>
+</table>
