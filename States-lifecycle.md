@@ -20,7 +20,7 @@ Note that this list meant only to represent functions order, not exact arguments
     - `event.scenario:load()` `event.current_step:load()`
 - Starting step: `event:enter_step()`
   - `event.STATE = event.STATES.STEP_START`
-  - `SMODS.calculate_context({ enc_step_start = true, event = event})`
+  - `SMODS.calculate_context({ enc_step_start = true, event = event })`
   - `event.scenario:start()` `event.current_step:start()`
   - If can save on current step: `event:save()`
     - `event.current_step:save()`, `event.scenario:save()`
@@ -28,11 +28,12 @@ Note that this list meant only to represent functions order, not exact arguments
   - `event.STATE = event.STATES.STEP_IDLE`
 - After user input, leaving step: `event:leave_step()`
   - `event.STATE = event.STATES.STEP_FINISH`
+  - `SMODS.calculate_context({ enc_step_finish = true, event = event })`
   - `event.current_step:finish()`
 - If `event:start_step()` was called -> Back to *Starting step*
 - If `event:finish_scenario()` was called, finish scenario: `event:finish()`
   - `event.STATE = event.STATES.SCENARIO_FINISH`
-  - `SMODS.calculate_context({ enc_scenario_finish = true, event = self })`
+  - `SMODS.calculate_context({ enc_scenario_finish = true, event = event })`
   - `event.scenario:finish()`
   - `G.FUNCS.draw_from_hand_to_deck()`
   - Calling all cleanup callbacks added by `event:before_remove_callback(callback)`
