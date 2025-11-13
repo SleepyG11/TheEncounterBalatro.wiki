@@ -19,3 +19,8 @@ Main rule: global types has less priority than more specific ones, and acts as f
 
 For example, when `colour` value for button is selected, it checks is colour specified in `Choice` and use it. If not, checks `Step`, and then same for `Scenario` and `Domain`. 
 
+<table>
+  <tr>
+    <td>1</td>
+  </tr>
+<table>
