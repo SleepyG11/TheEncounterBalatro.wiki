@@ -30,7 +30,7 @@ Note that this list meant only to represent functions order, not exact arguments
   - `event.STATE = event.STATES.STEP_FINISH`
   - `event.current_step:finish()`
 - If `event:start_step()` was called -> Back to *Starting step*
-- Finishing scenario: `event:finish()`
+- If `event:finish_scenario()` was called, finish scenario: `event:finish()`
   - `event.STATE = event.STATES.SCENARIO_FINISH`
   - `SMODS.calculate_context({ enc_scenario_finish = true, event = self })`
   - `event.scenario:finish()`
