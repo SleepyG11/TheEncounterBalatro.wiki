@@ -27,6 +27,7 @@ For example, when `colour` value for button is selected, it checks is colour spe
             <th>Step</th>
             <th>Scenario</th>
             <th>Domain</th>
+            <th>Note</th>
         </tr>
     </thead>
     <tbody>
@@ -36,34 +37,7 @@ For example, when `colour` value for button is selected, it checks is colour spe
             <td>➡️</td>
             <td>➡️</td>
             <td>✅</td>
-        </tr>
-        <tr>
-            <th>Colors</th>
-            <td>➡️</td>
-            <td>➡️</td>
-            <td>➡️</td>
-            <td>✅</td>
-        </tr>
-        <tr>
-            <th>Atlas</th>
-            <td>❌</td>
-            <td>❌</td>
-            <td>✅</td>
-            <td>✅</td>
-        </tr>
-        <tr>
-            <th>Reward</th>
-            <td>❌</td>
-            <td>❌</td>
-            <td>➡️</td>
-            <td>✅</td>
-        </tr>
-        <tr>
-            <th>Rarity</th>
-            <td>❌</td>
-            <td>❌</td>
-            <td>➡️</td>
-            <td>✅</td>
+            <td><code>Choice</code> has separate ability object</td>
         </tr>
         <tr>
             <th>Pool options</th>
@@ -71,6 +45,23 @@ For example, when `colour` value for button is selected, it checks is colour spe
             <td>❌</td>
             <td>✅</td>
             <td>✅</td>
+            <td>Weight, repeating, once per run, soul rate, etc. is separate</td>
+        </tr>
+        <tr>
+            <th>Colors</th>
+            <td>➡️</td>
+            <td>➡️</td>
+            <td>➡️</td>
+            <td>✅</td>
+            <td>Colors for UI, text and background</td>
+        </tr>
+        <tr>
+            <th>Atlas/Rarity/Reward</th>
+            <td>❌</td>
+            <td>❌</td>
+            <td>➡️</td>
+            <td>✅</td>
+            <td><code>Scenario</code> will use values of <code>Domain</code> it used under</td>
         </tr>
     </tbody>
 </table>
