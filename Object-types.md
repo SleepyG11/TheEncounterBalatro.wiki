@@ -1,0 +1,21 @@
+## Types
+Each event consist of 4 object types:
+- `Domain` - represents a type of events: Shop, Combat, Free Reward, Run killer, you name it
+- `Scenario` - represents encounter itself, like specific Shop or specific Reward; always corresponds to `Domain`
+- `Step` - represents a event "state", such a dialog step or cutscene; `Scenario` moves between them
+- `Choice` - represents available option (button) for player to select which moves him between `Steps` and/or cause effects
+
+Relation between them:
+- `Domain` can contain multiple `Scenarios`
+- `Scenario` can be assigned to multiple `Domains`
+- `Scenario` contains at least one `Step` (specifically starting one)
+- `Step` is independent, so can be reused in different `Scenarios`
+- `Step` can contain multiple `Choices`
+- `Choice` are independent, so can be reused in different `Steps`
+
+## Hierarchy
+Main rule: global types has less priority than more specific ones, and acts as fallbacks for each other:
+`Choice` > `Step` > `Scenario` > `Domain`
+
+For example, when `colour` value for button is selected, it checks is colour specified in `Choice` and use it. If not, checks `Step`, and then same for `Scenario` and `Domain`. 
+
